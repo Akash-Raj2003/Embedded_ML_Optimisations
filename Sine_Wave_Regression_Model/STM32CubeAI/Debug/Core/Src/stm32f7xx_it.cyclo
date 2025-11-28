@@ -1,0 +1,15 @@
+../Drivers/STM32F7xx_HAL_Driver/Inc/stm32f7xx_ll_usart.h:2607:26:LL_USART_IsActiveFlag_NE	2
+../Drivers/STM32F7xx_HAL_Driver/Inc/stm32f7xx_ll_usart.h:2640:26:LL_USART_IsActiveFlag_RXNE	2
+../Drivers/STM32F7xx_HAL_Driver/Inc/stm32f7xx_ll_usart.h:3366:26:LL_USART_IsEnabledIT_RXNE	2
+../Drivers/STM32F7xx_HAL_Driver/Inc/stm32f7xx_ll_usart.h:3458:26:LL_USART_IsEnabledIT_ERROR	2
+../Core/Src/stm32f7xx_it.c:69:6:NMI_Handler	1
+../Core/Src/stm32f7xx_it.c:84:6:HardFault_Handler	1
+../Core/Src/stm32f7xx_it.c:99:6:MemManage_Handler	1
+../Core/Src/stm32f7xx_it.c:114:6:BusFault_Handler	1
+../Core/Src/stm32f7xx_it.c:129:6:UsageFault_Handler	1
+../Core/Src/stm32f7xx_it.c:144:6:SVC_Handler	1
+../Core/Src/stm32f7xx_it.c:157:6:DebugMon_Handler	1
+../Core/Src/stm32f7xx_it.c:170:6:PendSV_Handler	1
+../Core/Src/stm32f7xx_it.c:183:6:SysTick_Handler	1
+../Core/Src/stm32f7xx_it.c:204:6:USART3_IRQHandler	1
+../Core/Src/stm32f7xx_it.c:215:6:USARTx_IRQHandler	5

@@ -1,0 +1,44 @@
+# Quartus compilation and temporary files
+/db/
+/incremental_db/
+/output_files/
+/simulation/
+/greybox_tmp/
+/hc_output/
+/.qsys_edit/
+/hps_isw_handoff/
+/hps_sdram_p0/
+*.qws
+*.ppf
+*.ddb
+*.cmp
+*.sip
+*.spd
+*.bsf
+*.f
+*.sopcinfo
+*.jdi
+*.html
+*.smsg
+*.summary
+*.tcl~
+
+# Simulation artifacts (ModelSim/Questa)
+/work/
+transcript
+*.wlf
+*.mpf
+*.mti
+*.cr.mti
+
+# Program files (keep source, ignore binaries if desired)
+*.sof
+*.pof
+*.jam
+*.jbc
+
+# Backup files
+*.bak
+*.orig
+*.rej
+*~

@@ -1,0 +1,237 @@
+ST Edge AI Core v2.0.0-20049
+Created date          : 2025-05-06 02:11:34
+Parameters            : generate --target stm32f7 --name network -m C:/Users/akash/Downloads/sine_model.tflite --compression none --verbosity 1 --workspace C:/Users/akash/AppData/Local/Temp/mxAI_workspace2726679489780013149879333596029337 --output C:/Users/akash/.stm32cubemx/network_output
+
+Exec/report summary (generate)
+------------------------------------------------------------------------------------------------------------
+model file         :   C:\Users\akash\Downloads\sine_model.tflite                                           
+type               :   tflite                                                                               
+c_name             :   network                                                                              
+compression        :   none                                                                                 
+options            :   allocate-inputs, allocate-outputs                                                    
+optimization       :   balanced                                                                             
+target/series      :   stm32f7                                                                              
+workspace dir      :   C:\Users\akash\AppData\Local\Temp\mxAI_workspace2726679489780013149879333596029337   
+output dir         :   C:\Users\akash\.stm32cubemx\network_output                                           
+model_fmt          :   float                                                                                
+model_name         :   sine_model                                                                           
+model_hash         :   0x99dbdc3d2a330fed890929900a78b14f                                                   
+params #           :   3,265 items (3.75 KiB)                                                               
+------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_ke..ensor_1220', f32(1x1), 4 Bytes, activations                     
+output 1/1         :   'gemm_8', f32(1x1), 4 Bytes, activations                                             
+macc               :   4,545                                                                                
+weights (ro)       :   13,060 B (12.75 KiB) (1 segment)                                                     
+activations (rw)   :   256 B (256 B) (1 segment) *                                                          
+ram (total)        :   256 B (256 B) = 256 + 0 + 0                                                          
+------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers can be used from the activations buffer
+
+Model name - sine_model
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+m_id   layer (type,original)                      oshape        param/size       macc                     connected to   | c_size            c_macc            c_type             
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+0      serving_default_ke..ensor_1220 (Input, )   [b:1,c:1]                                                              | +256(+100.0%)     +64(+100.0%)      Dense_[0]          
+       arith_constant (Placeholder, )             [b:32,c:1]    32/128                                                   | -128(-100.0%)                       
+       arith_constant1 (Placeholder, )            [b:32]        32/128                                                   | -128(-100.0%)                       
+       gemm_0 (Gemm, FULLY_CONNECTED)             [b:1,c:32]                       64   serving_default_ke..ensor_1220   |                   -64(-100.0%)      
+                                                                                                        arith_constant   | 
+                                                                                                       arith_constant1   | 
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+1      nl_1 (Nonlinearity, TANH)                  [b:1,c:32]                      320                           gemm_0   |                                     Nonlinearity_[1]   
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+2      tfl_pseudo_qconst2 (Placeholder, )         [b:32,c:32]   1,024/1,024                                              | +3,200(+312.5%)   +1,056(+100.0%)   Dense_[2]          
+       arith_constant2 (Placeholder, )            [b:32]        32/128                                                   | -128(-100.0%)                       
+       gemm_2 (Gemm, FULLY_CONNECTED)             [b:1,c:32]                    1,056                             nl_1   |                   -1,056(-100.0%)   
+                                                                                                    tfl_pseudo_qconst2   | 
+                                                                                                       arith_constant2   | 
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+3      nl_3 (Nonlinearity, TANH)                  [b:1,c:32]                      320                           gemm_2   |                                     Nonlinearity_[3]   
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+4      tfl_pseudo_qconst1 (Placeholder, )         [b:32,c:32]   1,024/1,024                                              | +3,200(+312.5%)   +1,056(+100.0%)   Dense_[4]          
+       arith_constant3 (Placeholder, )            [b:32]        32/128                                                   | -128(-100.0%)                       
+       gemm_4 (Gemm, FULLY_CONNECTED)             [b:1,c:32]                    1,056                             nl_3   |                   -1,056(-100.0%)   
+                                                                                                    tfl_pseudo_qconst1   | 
+                                                                                                       arith_constant3   | 
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+5      nl_5 (Nonlinearity, TANH)                  [b:1,c:32]                      320                           gemm_4   |                                     Nonlinearity_[5]   
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+6      tfl_pseudo_qconst (Placeholder, )          [b:32,c:32]   1,024/1,024                                              | +3,200(+312.5%)   +1,056(+100.0%)   Dense_[6]          
+       arith_constant4 (Placeholder, )            [b:32]        32/128                                                   | -128(-100.0%)                       
+       gemm_6 (Gemm, FULLY_CONNECTED)             [b:1,c:32]                    1,056                             nl_5   |                   -1,056(-100.0%)   
+                                                                                                     tfl_pseudo_qconst   | 
+                                                                                                       arith_constant4   | 
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+7      nl_7 (Nonlinearity, TANH)                  [b:1,c:32]                      320                           gemm_6   |                                     Nonlinearity_[7]   
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+8      arith_constant6 (Placeholder, )            [b:1,c:32]    32/128                                                   | +4(+3.1%)         +33(+100.0%)      Dense_[o][8]       
+       arith_constant5 (Placeholder, )            [b:1]         1/4                                                      | -4(-100.0%)                         
+       gemm_8 (Gemm, FULLY_CONNECTED)             [b:1,c:1]                        33                             nl_7   |                   -33(-100.0%)      
+                                                                                                       arith_constant6   | 
+                                                                                                       arith_constant5   | 
+------ ------------------------------------------ ------------- ------------- ------- -------------------------------- --- ----------------- ----------------- ------------------ 
+model/c-model: macc=4,545/4,545  weights=3,844/13,060 +9,216(+239.8%) activations=--/256 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : sine_model
+c-name                : network
+c-node #              : 9
+c-array #             : 20
+activations size      : 256 (1 segment)
+weights size          : 13060 (1 segment)
+macc                  : 4545
+inputs                : ['serving_default_keras_tensor_1220_output']
+outputs               : ['gemm_8_output']
+
+C-Arrays (20)
+------ ------------------------------------------ ----------- ------------------------- ------------- --------- 
+c_id   name (*_array)                             item/size   domain/mem-pool           c-type        comment   
+------ ------------------------------------------ ----------- ------------------------- ------------- --------- 
+0      gemm_0_bias                                32/128      weights/weights           const float             
+1      gemm_0_output                              32/128      activations/**default**   float                   
+2      gemm_0_weights                             32/128      weights/weights           const float             
+3      gemm_2_bias                                32/128      weights/weights           const float             
+4      gemm_2_output                              32/128      activations/**default**   float                   
+5      gemm_2_weights                             1024/4096   weights/weights           const float             
+6      gemm_4_bias                                32/128      weights/weights           const float             
+7      gemm_4_output                              32/128      activations/**default**   float                   
+8      gemm_4_weights                             1024/4096   weights/weights           const float             
+9      gemm_6_bias                                32/128      weights/weights           const float             
+10     gemm_6_output                              32/128      activations/**default**   float                   
+11     gemm_6_weights                             1024/4096   weights/weights           const float             
+12     gemm_8_bias                                1/4         weights/weights           const float             
+13     gemm_8_output                              1/4         activations/**default**   float         /output   
+14     gemm_8_weights                             32/128      weights/weights           const float             
+15     nl_1_output                                32/128      activations/**default**   float                   
+16     nl_3_output                                32/128      activations/**default**   float                   
+17     nl_5_output                                32/128      activations/**default**   float                   
+18     nl_7_output                                32/128      activations/**default**   float                   
+19     serving_default_keras_tensor_1220_output   1/4         activations/**default**   float         /input    
+------ ------------------------------------------ ----------- ------------------------- ------------- --------- 
+
+C-Layers (9)
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+c_id   name (*_layer)   id   layer_type      macc   rom    tensors                                       shape (array id)   
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+0      gemm_0           0    Dense           64     256    I: serving_default_keras_tensor_1220_output   f32(1x1) (19)      
+                                                           W: gemm_0_weights                             f32(32x1) (2)      
+                                                           W: gemm_0_bias                                f32(32) (0)        
+                                                           O: gemm_0_output                              f32(1x32) (1)      
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+1      nl_1             1    Nonlinearity    320    0      I: gemm_0_output                              f32(1x32) (1)      
+                                                           O: nl_1_output                                f32(1x32) (15)     
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+2      gemm_2           2    Dense           1056   4224   I: nl_1_output                                f32(1x32) (15)     
+                                                           W: gemm_2_weights                             f32(32x32) (5)     
+                                                           W: gemm_2_bias                                f32(32) (3)        
+                                                           O: gemm_2_output                              f32(1x32) (4)      
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+3      nl_3             3    Nonlinearity    320    0      I: gemm_2_output                              f32(1x32) (4)      
+                                                           O: nl_3_output                                f32(1x32) (16)     
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+4      gemm_4           4    Dense           1056   4224   I: nl_3_output                                f32(1x32) (16)     
+                                                           W: gemm_4_weights                             f32(32x32) (8)     
+                                                           W: gemm_4_bias                                f32(32) (6)        
+                                                           O: gemm_4_output                              f32(1x32) (7)      
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+5      nl_5             5    Nonlinearity    320    0      I: gemm_4_output                              f32(1x32) (7)      
+                                                           O: nl_5_output                                f32(1x32) (17)     
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+6      gemm_6           6    Dense           1056   4224   I: nl_5_output                                f32(1x32) (17)     
+                                                           W: gemm_6_weights                             f32(32x32) (11)    
+                                                           W: gemm_6_bias                                f32(32) (9)        
+                                                           O: gemm_6_output                              f32(1x32) (10)     
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+7      nl_7             7    Nonlinearity    320    0      I: gemm_6_output                              f32(1x32) (10)     
+                                                           O: nl_7_output                                f32(1x32) (18)     
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+8      gemm_8           8    Dense           33     132    I: nl_7_output                                f32(1x32) (18)     
+                                                           W: gemm_8_weights                             f32(1x32) (14)     
+                                                           W: gemm_8_bias                                f32(1) (12)        
+                                                           O: gemm_8_output                              f32(1x1) (13)      
+------ ---------------- ---- --------------- ------ ------ --------------------------------------------- ------------------ 
+
+
+
+Number of operations per c-layer
+------- ------ --------------------- ------- -------------- 
+c_id    m_id   name (type)               #op           type 
+------- ------ --------------------- ------- -------------- 
+0       0      gemm_0 (Dense)             64   smul_f32_f32 
+1       1      nl_1 (Nonlinearity)       320     op_f32_f32 
+2       2      gemm_2 (Dense)          1,056   smul_f32_f32 
+3       3      nl_3 (Nonlinearity)       320     op_f32_f32 
+4       4      gemm_4 (Dense)          1,056   smul_f32_f32 
+5       5      nl_5 (Nonlinearity)       320     op_f32_f32 
+6       6      gemm_6 (Dense)          1,056   smul_f32_f32 
+7       7      nl_7 (Nonlinearity)       320     op_f32_f32 
+8       8      gemm_8 (Dense)             33   smul_f32_f32 
+------- ------ --------------------- ------- -------------- 
+total                                  4,545 
+
+Number of operation types
+---------------- ------- ----------- 
+operation type         #           % 
+---------------- ------- ----------- 
+smul_f32_f32       3,265       71.8% 
+op_f32_f32         1,280       28.2% 
+
+Complexity report (model)
+------ ----------------------------------- ------------------------- ------------------------- ------ 
+m_id   name                                c_macc                    c_rom                     c_id   
+------ ----------------------------------- ------------------------- ------------------------- ------ 
+0      serving_default_keras_tensor_1220   |                  1.4%   |                  2.0%   [0]    
+1      nl_1                                |||||              7.0%   |                  0.0%   [1]    
+2      tfl_pseudo_qconst2                  ||||||||||||||||  23.2%   ||||||||||||||||  32.3%   [2]    
+3      nl_3                                |||||              7.0%   |                  0.0%   [3]    
+4      tfl_pseudo_qconst1                  ||||||||||||||||  23.2%   ||||||||||||||||  32.3%   [4]    
+5      nl_5                                |||||              7.0%   |                  0.0%   [5]    
+6      tfl_pseudo_qconst                   ||||||||||||||||  23.2%   ||||||||||||||||  32.3%   [6]    
+7      nl_7                                |||||              7.0%   |                  0.0%   [7]    
+8      arith_constant6                     |                  0.7%   |                  1.0%   [8]    
+------ ----------------------------------- ------------------------- ------------------------- ------ 
+macc=4,545 weights=13,060 act=256 ram_io=0
+ 
+ Requested memory size by section - "stm32f7" target
+ ------------------------------ ------- -------- ------- ----- 
+ module                            text   rodata    data   bss 
+ ------------------------------ ------- -------- ------- ----- 
+ NetworkRuntime1000_CM7_GCC.a     6,868        0       0     0 
+ network.o                          660       72   2,552   164 
+ network_data.o                      48       16      88     0 
+ lib (toolchain)*                   880       12       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ RT total**                       8,456      100   2,640   164 
+ ------------------------------ ------- -------- ------- ----- 
+ weights                              0   13,064       0     0 
+ activations                          0        0       0   256 
+ io                                   0        0       0     0 
+ ------------------------------ ------- -------- ------- ----- 
+ TOTAL                            8,456   13,164   2,640   420 
+ ------------------------------ ------- -------- ------- ----- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f7" target
+  ---------------------------------------------------
+               FLASH (ro)      %*   RAM (rw)       % 
+  ---------------------------------------------------
+  RT total         11,196   46.2%      2,804   91.6% 
+  ---------------------------------------------------
+  TOTAL            24,260              3,060         
+  ---------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+------------------------------------------------------------------ 
+C:\Users\akash\.stm32cubemx\network_output\network_data_params.h   
+C:\Users\akash\.stm32cubemx\network_output\network_data_params.c   
+C:\Users\akash\.stm32cubemx\network_output\network_data.h          
+C:\Users\akash\.stm32cubemx\network_output\network_data.c          
+C:\Users\akash\.stm32cubemx\network_output\network_config.h        
+C:\Users\akash\.stm32cubemx\network_output\network.h               
+C:\Users\akash\.stm32cubemx\network_output\network.c               

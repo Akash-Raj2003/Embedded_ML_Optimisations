@@ -1,0 +1,199 @@
+ST Edge AI Core v2.1.0-20182 a437ed3c9
+Created date          : 2025-04-29 15:42:38
+Parameters            : generate --model gmp_wl_24_PerTensor_quant_int8_int8_random_2.tflite --name network --workspace /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai --output /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output --target stm32f7 --optimization time --memory-pool /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/mempools-board.json --memory-pool /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/mempools-board.json
+
+Exec/report summary (generate)
+---------------------------------------------------------------------------------------------------------------------------------------------
+model file         :   /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/gmp_wl_24_PerTensor_quant_int8_int8_random_2.tflite   
+type               :   tflite                                                                                                                
+c_name             :   network                                                                                                               
+compression        :   lossless                                                                                                              
+options            :   allocate-inputs, allocate-outputs, multi-heaps                                                                        
+optimization       :   time                                                                                                                  
+target/series      :   stm32f7                                                                                                               
+memory pool        :   /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/mempools-board.json                               
+workspace dir      :   /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai                                                   
+output dir         :   /tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output                                            
+model_fmt          :   ss/sa per tensor                                                                                                      
+model_name         :   gmp_wl_24_PerTensor_quant_int8_int8_random_2                                                                          
+model_hash         :   0x2f63998ce23ce8772c432400b39be3b3                                                                                    
+params #           :   1,460 items (1.53 KiB)                                                                                                
+---------------------------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_input_10', int8(1x24x3x1), 72 Bytes, QLinear(0.003903882,-128,int8), activations                     
+output 1/1         :   'nl_4', int8(1x4), 4 Bytes, QLinear(0.003906250,-128,int8), activations                                               
+macc               :   67,168                                                                                                                
+weights (ro)       :   1,568 B (1.53 KiB) (1 segment) / -4,272(-73.2%) vs float model                                                        
+activations (rw)   :   4,672 B (4.56 KiB) (1 segment) *                                                                                      
+ram (total)        :   4,672 B (4.56 KiB) = 4,672 + 0 + 0                                                                                    
+---------------------------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers can be used from the activations buffer
+ 
+ Memory-pools summary (activations/ domain)
+ --------------- ---- ---------------------- --------- 
+ name            id   used                   buffer#   
+ --------------- ---- ---------------------- --------- 
+ POOL_0_RAM      0    4.56 KiB (1.0%)        10        
+ weights_array   1    1.53 KiB (156800.0%)   6         
+ --------------- ---- ---------------------- --------- 
+
+Model name - gmp_wl_24_PerTensor_quant_int8_int8_random_2
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+m_id   layer (type,original)                            oshape                param/size        macc                     connected to   | c_size          c_macc            c_type                
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+0      serving_default_input_10 (Input, )               [b:1,h:24,w:3,c:1]                                                              | +144(+100.0%)   +4,816(+100.0%)   Conv2D_[0]            
+       conv2d_0 (Conv2D, CONV_2D)                       [b:1,h:20,w:3,c:16]   96/144           4,816         serving_default_input_10   | -144(-100.0%)   -4,816(-100.0%)   
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+1      conv2d_1 (Conv2D, CONV_2D)                       [b:1,h:16,w:3,c:16]   1,296/1,344     61,456                         conv2d_0   |                                   Conv2D_[1]            
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+2      pool_2 (Pool, REDUCE_MAX)                        [b:1,h:1,w:1,c:16]                       768                         conv2d_1   |                                   Pool_[2]              
+       reshape_2_reshape (Reshape, REDUCE_MAX)          [b:1,c:16]                                                             pool_2   |                                   
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+3      GMP_model_dense_MatMul (Placeholder, )           [b:4,c:16]            64/64                                                     | +16(+25.0%)     +68(+100.0%)      Dense_[3]             
+       GMP_model_dense_Bi..VariableOp (Placeholder, )   [b:4]                 4/16                                                      | -16(-100.0%)                      
+       gemm_3 (Gemm, FULLY_CONNECTED)                   [b:1,c:4]                                 68                reshape_2_reshape   |                 -68(-100.0%)      
+                                                                                                               GMP_model_dense_MatMul   | 
+                                                                                                       GMP_model_dense_Bi..VariableOp   | 
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+4      nl_4 (Nonlinearity, SOFTMAX)                     [b:1,c:4]                                 60                           gemm_3   |                                   Nonlinearity_[o][4]   
+------ ------------------------------------------------ --------------------- ------------- -------- -------------------------------- --- --------------- ----------------- --------------------- 
+model/c-model: macc=67,168/67,168  weights=1,568/1,568  activations=--/4,672 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : gmp_wl_24_PerTensor_quant_int8_int8_random_2
+c-name                : network
+c-node #              : 5
+c-array #             : 16
+activations size      : 4672 (1 segment)
+weights size          : 1568 (1 segment)
+macc                  : 67168
+inputs                : ['serving_default_input_10_output']
+outputs               : ['nl_4_output']
+
+C-Arrays (16)
+------ --------------------------------- ----------- ------------------------ ----------- --------- 
+c_id   name (*_array)                    item/size   domain/mem-pool          c-type      comment   
+------ --------------------------------- ----------- ------------------------ ----------- --------- 
+0      conv2d_0_bias                     16/64       weights/weights          const s32             
+1      conv2d_0_output                   960/960     activations/POOL_0_RAM   s8                    
+2      conv2d_0_scratch0                 244/244     activations/POOL_0_RAM   s8                    
+3      conv2d_0_weights                  80/80       weights/weights          const s8              
+4      conv2d_1_bias                     16/64       weights/weights          const s32             
+5      conv2d_1_output                   768/768     activations/POOL_0_RAM   s8                    
+6      conv2d_1_scratch0                 2944/2944   activations/POOL_0_RAM   s8                    
+7      conv2d_1_weights                  1280/1280   weights/weights          const s8              
+8      gemm_3_bias                       4/16        weights/weights          const s32             
+9      gemm_3_output                     4/4         activations/POOL_0_RAM   s8                    
+10     gemm_3_scratch0                   16/32       activations/POOL_0_RAM   s16                   
+11     gemm_3_weights                    64/64       weights/weights          const s8              
+12     nl_4_output                       4/4         activations/POOL_0_RAM   s8          /output   
+13     nl_4_scratch0                     248/992     activations/POOL_0_RAM   s32                   
+14     pool_2_output                     16/16       activations/POOL_0_RAM   s8                    
+15     serving_default_input_10_output   72/72       activations/POOL_0_RAM   s8          /input    
+------ --------------------------------- ----------- ------------------------ ----------- --------- 
+
+C-Layers (5)
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+c_id   name (*_layer)   id   layer_type      macc    rom    tensors                              shape (array id)      
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+0      conv2d_0         0    Conv2D          4816    144    I: serving_default_input_10_output   int8(1x24x3x1) (15)   
+                                                            S: conv2d_0_scratch0                                       
+                                                            W: conv2d_0_weights                  int8(16x5x1x1) (3)    
+                                                            W: conv2d_0_bias                     int32(16) (0)         
+                                                            O: conv2d_0_output                   int8(1x20x3x16) (1)   
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+1      conv2d_1         1    Conv2D          61456   1344   I: conv2d_0_output                   int8(1x20x3x16) (1)   
+                                                            S: conv2d_1_scratch0                                       
+                                                            W: conv2d_1_weights                  int8(16x5x1x16) (7)   
+                                                            W: conv2d_1_bias                     int32(16) (4)         
+                                                            O: conv2d_1_output                   int8(1x16x3x16) (5)   
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+2      pool_2           2    Pool            768     0      I: conv2d_1_output                   int8(1x16x3x16) (5)   
+                                                            O: pool_2_output                     int8(1x1x1x16) (14)   
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+3      gemm_3           3    Dense           68      80     I: pool_2_output                     int8(1x1x1x16) (14)   
+                                                            S: gemm_3_scratch0                                         
+                                                            W: gemm_3_weights                    int8(4x16) (11)       
+                                                            W: gemm_3_bias                       int32(4) (8)          
+                                                            O: gemm_3_output                     int8(1x4) (9)         
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+4      nl_4             4    Nonlinearity    60      0      I: gemm_3_output                     int8(1x4) (9)         
+                                                            S: nl_4_scratch0                                           
+                                                            O: nl_4_output                       int8(1x4) (12)        
+------ ---------------- ---- --------------- ------- ------ ------------------------------------ --------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ --------------------- -------- ------------ 
+c_id    m_id   name (type)                #op         type 
+------- ------ --------------------- -------- ------------ 
+0       0      conv2d_0 (Conv2D)        4,816   smul_s8_s8 
+1       1      conv2d_1 (Conv2D)       61,456   smul_s8_s8 
+2       2      pool_2 (Pool)              768   smul_s8_s8 
+3       3      gemm_3 (Dense)              68   smul_s8_s8 
+4       4      nl_4 (Nonlinearity)         60     op_s8_s8 
+------- ------ --------------------- -------- ------------ 
+total                                  67,168 
+
+Number of operation types
+---------------- -------- ----------- 
+operation type          #           % 
+---------------- -------- ----------- 
+smul_s8_s8         67,108       99.9% 
+op_s8_s8               60        0.1% 
+
+Complexity report (model)
+------ -------------------------- ------------------------- ------------------------- ------ 
+m_id   name                       c_macc                    c_rom                     c_id   
+------ -------------------------- ------------------------- ------------------------- ------ 
+0      serving_default_input_10   ||                 7.2%   ||                 9.2%   [0]    
+1      conv2d_1                   ||||||||||||||||  91.5%   ||||||||||||||||  85.7%   [1]    
+2      pool_2                     |                  1.1%   |                  0.0%   [2]    
+3      GMP_model_dense_MatMul     |                  0.1%   |                  5.1%   [3]    
+4      nl_4                       |                  0.1%   |                  0.0%   [4]    
+------ -------------------------- ------------------------- ------------------------- ------ 
+macc=67,168 weights=1,568 act=4,672 ram_io=0
+ 
+ Requested memory size by section - "stm32f7" target
+ ------------------------------ -------- -------- ------- ------- 
+ module                             text   rodata    data     bss 
+ ------------------------------ -------- -------- ------- ------- 
+ NetworkRuntime1010_CM7_GCC.a     31,356        0       0       0 
+ network.o                           592      257   2,020     172 
+ network_data.o                       48       16      88       0 
+ lib (toolchain)*                  1,652        0       0       0 
+ ------------------------------ -------- -------- ------- ------- 
+ RT total**                       33,648      273   2,108     172 
+ ------------------------------ -------- -------- ------- ------- 
+ weights                               0    1,568       0       0 
+ activations                           0        0       0   4,672 
+ io                                    0        0       0       0 
+ ------------------------------ -------- -------- ------- ------- 
+ TOTAL                            33,648    1,841   2,108   4,844 
+ ------------------------------ -------- -------- ------- ------- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f7" target
+  ---------------------------------------------------
+               FLASH (ro)      %*   RAM (rw)       % 
+  ---------------------------------------------------
+  RT total         36,029   95.8%      2,280   32.8% 
+  ---------------------------------------------------
+  TOTAL            37,597              6,952         
+  ---------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+-------------------------------------------------------------------------------------------------- 
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network_data_params.h   
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network_data_params.c   
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network_data.h          
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network_data.c          
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network_config.h        
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network.h               
+/tmp/rootDir-d36b51f5-671f-45cb-85ce-87d5b835926d/NUCLEO-F767ZI/.ai/output/network.c               

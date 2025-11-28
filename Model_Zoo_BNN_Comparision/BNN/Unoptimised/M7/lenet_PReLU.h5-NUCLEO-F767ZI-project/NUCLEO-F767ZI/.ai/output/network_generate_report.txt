@@ -1,0 +1,344 @@
+ST Edge AI Core v2.1.0-20182 a437ed3c9
+Created date          : 2025-04-29 17:19:47
+Parameters            : generate --model lenet_PReLU.h5 --name network --workspace /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai --output /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output --target stm32f7 --optimization balanced --memory-pool /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/mempools-board.json --memory-pool /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/mempools-board.json
+
+Exec/report summary (generate)
+-----------------------------------------------------------------------------------------------------------------
+model file         :   /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/lenet_PReLU.h5            
+type               :   keras                                                                                     
+c_name             :   network                                                                                   
+compression        :   lossless                                                                                  
+options            :   allocate-inputs, allocate-outputs, multi-heaps                                            
+optimization       :   balanced                                                                                  
+target/series      :   stm32f7                                                                                   
+memory pool        :   /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/mempools-board.json   
+workspace dir      :   /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai                       
+output dir         :   /tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output                
+model_fmt          :   float                                                                                     
+model_name         :   lenet_PReLU                                                                               
+model_hash         :   0x9ef87c041113a32b1f643e0971eb7127                                                        
+params #           :   134,782 items (526.49 KiB)                                                                
+-----------------------------------------------------------------------------------------------------------------
+input 1/1          :   'input_0', f32(1x32x32x3), 12.00 KBytes, activations                                      
+output 1/1         :   'activation', f32(1x10), 40 Bytes, activations                                            
+macc               :   12,634,430                                                                                
+weights (ro)       :   539,528 B (526.88 KiB) (1 segment) / +400(+0.1%) vs float model                           
+activations (rw)   :   143,660 B (140.29 KiB) (1 segment) *                                                      
+ram (total)        :   143,660 B (140.29 KiB) = 143,660 + 0 + 0                                                  
+-----------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers can be used from the activations buffer
+ 
+ Memory-pools summary (activations/ domain)
+ --------------- ---- -------------------------- --------- 
+ name            id   used                       buffer#   
+ --------------- ---- -------------------------- --------- 
+ POOL_0_RAM      0    140.29 KiB (29.5%)         28        
+ weights_array   1    526.88 KiB (53952800.0%)   18        
+ --------------- ---- -------------------------- --------- 
+
+Model name - lenet_PReLU
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+m_id   layer (type,original)                                   oshape                 param/size              macc            connected to   | c_size              c_macc                  c_type                         
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+0      input_0 (Input, None)                                   [b:1,h:32,w:32,c:3]                                                           | +9,728(+100.0%)     +2,457,632(+100.0%)     Conv2D_[0]                     
+       quant_conv2d (Conv2D, QuantConv2D)                      [b:1,h:32,w:32,c:32]   2,400/9,600        2,457,600                 input_0   | -9,600(-100.0%)     -2,457,600(-100.0%)     
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+1      p_re_lu (Nonlinearity, PReLU)                           [b:1,h:32,w:32,c:32]   32,768/131,072        65,536            quant_conv2d   | +4(+0.0%)                                   Nonlinearity_[1]               
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+2      batch_normalization (ScaleBias, BatchNormalization)     [b:1,h:32,w:32,c:32]   64/256                65,536                 p_re_lu   |                     +65,536(+100.0%)        ScaleBias_/Conversion_[2, 3]   
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+3      max_pooling2d (Pool, MaxPooling2D)                      [b:1,h:16,w:16,c:32]                         32,768     batch_normalization   |                     +16,384(+50.0%)         Pool_/Conversion_[4, 5]        
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+4      quant_conv2d_1_conv (Conversion, QuantConv2D)           [b:1,h:16,w:16,c:32]                         16,384           max_pooling2d   | +102,528(+100.0%)   +6,537,248(+39900.2%)   Conv2D_[6]                     
+       quant_conv2d_1 (Conv2D, QuantConv2D)                    [b:1,h:16,w:16,c:32]   25,600/102,400     6,553,600     quant_conv2d_1_conv   | -102,400(-100.0%)   -6,553,600(-100.0%)     
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+5      p_re_lu_1 (Nonlinearity, PReLU)                         [b:1,h:16,w:16,c:32]   8,192/32,768          16,384          quant_conv2d_1   | +4(+0.0%)                                   Nonlinearity_[7]               
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+6      batch_normalization_1 (ScaleBias, BatchNormalization)   [b:1,h:16,w:16,c:32]   64/256                16,384               p_re_lu_1   |                     +16,384(+100.0%)        ScaleBias_/Conversion_[8, 9]   
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+7      max_pooling2d_1 (Pool, MaxPooling2D)                    [b:1,h:8,w:8,c:32]                            8,192   batch_normalization_1   |                     +4,096(+50.0%)          Pool_/Conversion_[10, 11]      
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+8      quant_conv2d_2_conv (Conversion, QuantConv2D)           [b:1,h:8,w:8,c:32]                            4,096         max_pooling2d_1   | +205,056(+100.0%)   +3,272,768(+79901.6%)   Conv2D_[12]                    
+       quant_conv2d_2 (Conv2D, QuantConv2D)                    [b:1,h:8,w:8,c:64]     51,200/204,800     3,276,800     quant_conv2d_2_conv   | -204,800(-100.0%)   -3,276,800(-100.0%)     
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+9      p_re_lu_2 (Nonlinearity, PReLU)                         [b:1,h:8,w:8,c:64]     4,096/16,384           8,192          quant_conv2d_2   | +4(+0.0%)                                   Nonlinearity_[13]              
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+10     batch_normalization_2 (ScaleBias, BatchNormalization)   [b:1,h:8,w:8,c:64]     128/512                8,192               p_re_lu_2   |                                             ScaleBias_[14]                 
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+11     max_pooling2d_2 (Pool, MaxPooling2D)                    [b:1,h:4,w:4,c:64]                            4,096   batch_normalization_2   |                     +8,192(+200.0%)         Conversion_/Pool_[15, 16]      
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+12     flatten (Reshape, Flatten)                              [b:1,c:1024]                                                max_pooling2d_2   |                                             
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+13     quant_dense_dense (Conversion, QuantDense)              [b:1,c:1024]                                  2,048                 flatten   | +40,960(+100.0%)    +8,192(+400.0%)         Dense_[17]                     
+       quant_dense (Dense, QuantDense)                         [b:1,c:10]             10,240/40,960         10,240       quant_dense_dense   | -40,960(-100.0%)    -10,240(-100.0%)        
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+14     p_re_lu_3 (Nonlinearity, PReLU)                         [b:1,c:10]             10/40                     20             quant_dense   | +4(+10.0%)                                  Nonlinearity_[18]              
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+15     batch_normalization_3 (ScaleBias, BatchNormalization)   [b:1,c:10]             20/80                     20               p_re_lu_3   |                                             ScaleBias_[19]                 
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+16     activation (Nonlinearity, Activation)                   [b:1,c:10]                                      150   batch_normalization_3   |                                             Nonlinearity_[o][20]           
+------ ------------------------------------------------------- ---------------------- ---------------- ----------- ----------------------- --- ------------------- ----------------------- ------------------------------ 
+model/c-model: macc=12,546,238/12,634,430 +88,192(+0.7%) weights=539,128/539,528 +400(+0.1%) activations=--/143,660 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : lenet_PReLU
+c-name                : network
+c-node #              : 21
+c-array #             : 46
+activations size      : 143660 (1 segment)
+weights size          : 539528 (1 segment)
+macc                  : 12634430
+inputs                : ['input_0_output']
+outputs               : ['activation_output']
+
+C-Arrays (46)
+------ ------------------------------------------------------------- -------------- ------------------------ ------------- --------- 
+c_id   name (*_array)                                                item/size      domain/mem-pool          c-type        comment   
+------ ------------------------------------------------------------- -------------- ------------------------ ------------- --------- 
+0      activation_output                                             10/40          activations/POOL_0_RAM   float         /output   
+1      batch_normalization_0_conversion_output                       32768/4096     activations/POOL_0_RAM   s1                      
+2      batch_normalization_1_0_0_max_pooling2d_1_conversion_output   8192/1024      activations/POOL_0_RAM   s1                      
+3      batch_normalization_1_bias                                    32/128         weights/weights          const float             
+4      batch_normalization_1_output                                  8192/32768     activations/POOL_0_RAM   float                   
+5      batch_normalization_1_scale                                   32/128         weights/weights          const float             
+6      batch_normalization_2_bias                                    64/256         weights/weights          const float             
+7      batch_normalization_2_output                                  4096/16384     activations/POOL_0_RAM   float                   
+8      batch_normalization_2_scale                                   64/256         weights/weights          const float             
+9      batch_normalization_3_bias                                    10/40          weights/weights          const float             
+10     batch_normalization_3_output                                  10/40          activations/POOL_0_RAM   float                   
+11     batch_normalization_3_scale                                   10/40          weights/weights          const float             
+12     batch_normalization_bias                                      32/128         weights/weights          const float             
+13     batch_normalization_output                                    32768/131072   activations/POOL_0_RAM   float                   
+14     batch_normalization_scale                                     32/128         weights/weights          const float             
+15     input_0_output                                                3072/12288     activations/POOL_0_RAM   float         /input    
+16     max_pooling2d_0_conversion_output                             8192/32768     activations/POOL_0_RAM   float                   
+17     max_pooling2d_1_0_0_quant_conv2d_2_conversion_output          2048/8192      activations/POOL_0_RAM   float                   
+18     max_pooling2d_1_output                                        2048/256       activations/POOL_0_RAM   s1                      
+19     max_pooling2d_1_scratch0                                      8/32           activations/POOL_0_RAM   float                   
+20     max_pooling2d_2_0_0_flatten_conversion_output                 4096/512       activations/POOL_0_RAM   s1                      
+21     max_pooling2d_2_output                                        1024/128       activations/POOL_0_RAM   s1                      
+22     max_pooling2d_2_scratch0                                      16/64          activations/POOL_0_RAM   float                   
+23     max_pooling2d_output                                          8192/1024      activations/POOL_0_RAM   s1                      
+24     max_pooling2d_scratch0                                        8/32           activations/POOL_0_RAM   float                   
+25     p_re_lu_1_alpha                                               8192/32772     weights/weights          const float             
+26     p_re_lu_1_output                                              8192/32768     activations/POOL_0_RAM   float                   
+27     p_re_lu_2_alpha                                               4096/16388     weights/weights          const float             
+28     p_re_lu_2_output                                              4096/16384     activations/POOL_0_RAM   float                   
+29     p_re_lu_3_alpha                                               10/44          weights/weights          const float             
+30     p_re_lu_3_output                                              10/40          activations/POOL_0_RAM   float                   
+31     p_re_lu_alpha                                                 32768/131076   weights/weights          const float             
+32     p_re_lu_output                                                32768/131072   activations/POOL_0_RAM   float                   
+33     quant_conv2d_1_output                                         8192/32768     activations/POOL_0_RAM   float                   
+34     quant_conv2d_1_scratch0                                       800/3200       activations/POOL_0_RAM   float                   
+35     quant_conv2d_1_weights                                        25600/102400   weights/weights          const float             
+36     quant_conv2d_2_bias                                           64/256         weights/weights          const float             
+37     quant_conv2d_2_output                                         4096/16384     activations/POOL_0_RAM   float                   
+38     quant_conv2d_2_scratch0                                       800/3200       activations/POOL_0_RAM   float                   
+39     quant_conv2d_2_weights                                        51200/204800   weights/weights          const float             
+40     quant_conv2d_bias                                             32/128         weights/weights          const float             
+41     quant_conv2d_output                                           32768/131072   activations/POOL_0_RAM   float                   
+42     quant_conv2d_scratch0                                         75/300         activations/POOL_0_RAM   float                   
+43     quant_conv2d_weights                                          2400/9600      weights/weights          const float             
+44     quant_dense_output                                            10/40          activations/POOL_0_RAM   float                   
+45     quant_dense_weights                                           10240/40960    weights/weights          const float             
+------ ------------------------------------------------------------- -------------- ------------------------ ------------- --------- 
+
+C-Layers (21)
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+c_id   name (*_layer)                                         id   layer_type      macc      rom      tensors                                                          shape (array id)        
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+0      quant_conv2d                                           0    Conv2D          2457632   9728     I: input_0_output                                                f32(1x32x32x3) (15)     
+                                                                                                      S: quant_conv2d_scratch0                                                                 
+                                                                                                      W: quant_conv2d_weights                                          f32(32x5x5x3) (43)      
+                                                                                                      W: quant_conv2d_bias                                             f32(32) (40)            
+                                                                                                      O: quant_conv2d_output                                           f32(1x32x32x32) (41)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+1      p_re_lu                                                1    Nonlinearity    65536     131076   I: quant_conv2d_output                                           f32(1x32x32x32) (41)    
+                                                                                                      W: p_re_lu_alpha                                                 f32(32x32x32) (31)      
+                                                                                                      O: p_re_lu_output                                                f32(1x32x32x32) (32)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+2      batch_normalization                                    2    ScaleBias       65536     256      I: p_re_lu_output                                                f32(1x32x32x32) (32)    
+                                                                                                      W: batch_normalization_scale                                     f32(32) (14)            
+                                                                                                      W: batch_normalization_bias                                      f32(32) (12)            
+                                                                                                      O: batch_normalization_output                                    f32(1x32x32x32) (13)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+3      batch_normalization_0_conversion                       2    Conversion      65536     0        I: batch_normalization_output                                    f32(1x32x32x32) (13)    
+                                                                                                      O: batch_normalization_0_conversion_output                       int1(1x32x32x32) (1)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+4      max_pooling2d                                          3    Pool            32768     0        I: batch_normalization_0_conversion_output                       int1(1x32x32x32) (1)    
+                                                                                                      S: max_pooling2d_scratch0                                                                
+                                                                                                      O: max_pooling2d_output                                          int1(1x16x16x32) (23)   
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+5      max_pooling2d_0_conversion                             3    Conversion      16384     0        I: max_pooling2d_output                                          int1(1x16x16x32) (23)   
+                                                                                                      O: max_pooling2d_0_conversion_output                             f32(1x16x16x32) (16)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+6      quant_conv2d_1                                         4    Conv2D          6553632   102528   I: max_pooling2d_0_conversion_output                             f32(1x16x16x32) (16)    
+                                                                                                      S: quant_conv2d_1_scratch0                                                               
+                                                                                                      W: quant_conv2d_1_weights                                        f32(32x5x5x32) (35)     
+                                                                                                      W: quant_conv2d_bias                                             f32(32) (40)            
+                                                                                                      O: quant_conv2d_1_output                                         f32(1x16x16x32) (33)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+7      p_re_lu_1                                              5    Nonlinearity    16384     32772    I: quant_conv2d_1_output                                         f32(1x16x16x32) (33)    
+                                                                                                      W: p_re_lu_1_alpha                                               f32(16x16x32) (25)      
+                                                                                                      O: p_re_lu_1_output                                              f32(1x16x16x32) (26)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+8      batch_normalization_1                                  6    ScaleBias       16384     256      I: p_re_lu_1_output                                              f32(1x16x16x32) (26)    
+                                                                                                      W: batch_normalization_1_scale                                   f32(32) (5)             
+                                                                                                      W: batch_normalization_1_bias                                    f32(32) (3)             
+                                                                                                      O: batch_normalization_1_output                                  f32(1x16x16x32) (4)     
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+9      batch_normalization_1_0_0_max_pooling2d_1_conversion   6    Conversion      16384     0        I: batch_normalization_1_output                                  f32(1x16x16x32) (4)     
+                                                                                                      O: batch_normalization_1_0_0_max_pooling2d_1_conversion_output   int1(1x16x16x32) (2)    
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+10     max_pooling2d_1                                        7    Pool            8192      0        I: batch_normalization_1_0_0_max_pooling2d_1_conversion_output   int1(1x16x16x32) (2)    
+                                                                                                      S: max_pooling2d_1_scratch0                                                              
+                                                                                                      O: max_pooling2d_1_output                                        int1(1x8x8x32) (18)     
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+11     max_pooling2d_1_0_0_quant_conv2d_2_conversion          7    Conversion      4096      0        I: max_pooling2d_1_output                                        int1(1x8x8x32) (18)     
+                                                                                                      O: max_pooling2d_1_0_0_quant_conv2d_2_conversion_output          f32(1x8x8x32) (17)      
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+12     quant_conv2d_2                                         8    Conv2D          3276864   205056   I: max_pooling2d_1_0_0_quant_conv2d_2_conversion_output          f32(1x8x8x32) (17)      
+                                                                                                      S: quant_conv2d_2_scratch0                                                               
+                                                                                                      W: quant_conv2d_2_weights                                        f32(64x5x5x32) (39)     
+                                                                                                      W: quant_conv2d_2_bias                                           f32(64) (36)            
+                                                                                                      O: quant_conv2d_2_output                                         f32(1x8x8x64) (37)      
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+13     p_re_lu_2                                              9    Nonlinearity    8192      16388    I: quant_conv2d_2_output                                         f32(1x8x8x64) (37)      
+                                                                                                      W: p_re_lu_2_alpha                                               f32(8x8x64) (27)        
+                                                                                                      O: p_re_lu_2_output                                              f32(1x8x8x64) (28)      
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+14     batch_normalization_2                                  10   ScaleBias       8192      512      I: p_re_lu_2_output                                              f32(1x8x8x64) (28)      
+                                                                                                      W: batch_normalization_2_scale                                   f32(64) (8)             
+                                                                                                      W: batch_normalization_2_bias                                    f32(64) (6)             
+                                                                                                      O: batch_normalization_2_output                                  f32(1x8x8x64) (7)       
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+15     max_pooling2d_2_0_0_flatten_conversion                 11   Conversion      8192      0        I: batch_normalization_2_output                                  f32(1x8x8x64) (7)       
+                                                                                                      O: max_pooling2d_2_0_0_flatten_conversion_output                 int1(1x8x8x64) (20)     
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+16     max_pooling2d_2                                        11   Pool            4096      0        I: max_pooling2d_2_0_0_flatten_conversion_output                 int1(1x8x8x64) (20)     
+                                                                                                      S: max_pooling2d_2_scratch0                                                              
+                                                                                                      O: max_pooling2d_2_output                                        int1(1x4x4x64) (21)     
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+17     quant_dense                                            13   Dense           10240     40960    I: max_pooling2d_2_output                                        int1(1x4x4x64) (21)     
+                                                                                                      W: quant_dense_weights                                           f32(10x1024) (45)       
+                                                                                                      O: quant_dense_output                                            f32(1x10) (44)          
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+18     p_re_lu_3                                              14   Nonlinearity    20        44       I: quant_dense_output                                            f32(1x10) (44)          
+                                                                                                      W: p_re_lu_3_alpha                                               f32(10) (29)            
+                                                                                                      O: p_re_lu_3_output                                              f32(1x10) (30)          
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+19     batch_normalization_3                                  15   ScaleBias       20        80       I: p_re_lu_3_output                                              f32(1x10) (30)          
+                                                                                                      W: batch_normalization_3_scale                                   f32(10) (11)            
+                                                                                                      W: batch_normalization_3_bias                                    f32(10) (9)             
+                                                                                                      O: batch_normalization_3_output                                  f32(1x10) (10)          
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+20     activation                                             16   Nonlinearity    150       0        I: batch_normalization_3_output                                  f32(1x10) (10)          
+                                                                                                      O: activation_output                                             f32(1x10) (0)           
+------ ------------------------------------------------------ ---- --------------- --------- -------- ---------------------------------------------------------------- ----------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ --------------------------------------------- ------------ -------------- 
+c_id    m_id   name (type)                                            #op           type 
+------- ------ --------------------------------------------- ------------ -------------- 
+0       0      quant_conv2d (Conv2D)                            2,457,632   smul_f32_f32 
+1       1      p_re_lu (Nonlinearity)                              65,536     op_f32_f32 
+2       2      batch_normalization (ScaleBias)                     65,536   smul_f32_f32 
+3       2      batch_normalizatio..conversion (Conversion)         65,536    smul_f32_s1 
+4       3      max_pooling2d (Pool)                                32,768     sxor_s1_s1 
+5       3      max_pooling2d_0_conversion (Conversion)             16,384    smul_s1_f32 
+6       4      quant_conv2d_1 (Conv2D)                          6,553,632   smul_f32_f32 
+7       5      p_re_lu_1 (Nonlinearity)                            16,384     op_f32_f32 
+8       6      batch_normalization_1 (ScaleBias)                   16,384   smul_f32_f32 
+9       6      batch_normalizatio..conversion (Conversion)         16,384    smul_f32_s1 
+10      7      max_pooling2d_1 (Pool)                               8,192     sxor_s1_s1 
+11      7      max_pooling2d_1_0_..conversion (Conversion)          4,096    smul_s1_f32 
+12      8      quant_conv2d_2 (Conv2D)                          3,276,864   smul_f32_f32 
+13      9      p_re_lu_2 (Nonlinearity)                             8,192     op_f32_f32 
+14      10     batch_normalization_2 (ScaleBias)                    8,192   smul_f32_f32 
+15      11     max_pooling2d_2_0_..conversion (Conversion)          8,192    smul_f32_s1 
+16      11     max_pooling2d_2 (Pool)                               4,096     sxor_s1_s1 
+17      13     quant_dense (Dense)                                 10,240    smul_s1_f32 
+18      14     p_re_lu_3 (Nonlinearity)                                20     op_f32_f32 
+19      15     batch_normalization_3 (ScaleBias)                       20   smul_f32_f32 
+20      16     activation (Nonlinearity)                              150     op_f32_f32 
+------- ------ --------------------------------------------- ------------ -------------- 
+total                                                          12,634,430 
+
+Number of operation types
+---------------- ------------ ----------- 
+operation type              #           % 
+---------------- ------------ ----------- 
+smul_f32_f32       12,378,260       98.0% 
+op_f32_f32             90,282        0.7% 
+smul_f32_s1            90,112        0.7% 
+sxor_s1_s1             45,056        0.4% 
+smul_s1_f32            30,720        0.2% 
+
+Complexity report (model)
+------ ----------------------- ------------------------- ------------------------- ---------- 
+m_id   name                    c_macc                    c_rom                     c_id       
+------ ----------------------- ------------------------- ------------------------- ---------- 
+0      input_0                 ||||||            19.5%   |                  1.8%   [0]        
+1      p_re_lu                 |                  0.5%   ||||||||||        24.3%   [1]        
+2      batch_normalization     |                  1.0%   |                  0.0%   [2, 3]     
+3      max_pooling2d           |                  0.4%   |                  0.0%   [4, 5]     
+4      quant_conv2d_1_conv     ||||||||||||||||  51.9%   ||||||||          19.0%   [6]        
+5      p_re_lu_1               |                  0.1%   |||                6.1%   [7]        
+6      batch_normalization_1   |                  0.3%   |                  0.0%   [8, 9]     
+7      max_pooling2d_1         |                  0.1%   |                  0.0%   [10, 11]   
+8      quant_conv2d_2_conv     ||||||||          25.9%   ||||||||||||||||  38.0%   [12]       
+9      p_re_lu_2               |                  0.1%   ||                 3.0%   [13]       
+10     batch_normalization_2   |                  0.1%   |                  0.1%   [14]       
+11     max_pooling2d_2         |                  0.1%   |                  0.0%   [15, 16]   
+13     quant_dense_dense       |                  0.1%   |||                7.6%   [17]       
+14     p_re_lu_3               |                  0.0%   |                  0.0%   [18]       
+15     batch_normalization_3   |                  0.0%   |                  0.0%   [19]       
+16     activation              |                  0.0%   |                  0.0%   [20]       
+------ ----------------------- ------------------------- ------------------------- ---------- 
+macc=12,634,430 weights=539,528 act=143,660 ram_io=0
+ 
+ Requested memory size by section - "stm32f7" target
+ ------------------------------ -------- --------- ------- --------- 
+ module                             text    rodata    data       bss 
+ ------------------------------ -------- --------- ------- --------- 
+ NetworkRuntime1010_CM7_GCC.a      9,360        12       0         0 
+ network.o                         1,112       168   5,960       256 
+ network_data.o                       48        16      88         0 
+ lib (toolchain)*                    614        24       0         0 
+ ------------------------------ -------- --------- ------- --------- 
+ RT total**                       11,134       220   6,048       256 
+ ------------------------------ -------- --------- ------- --------- 
+ weights                               0   539,528       0         0 
+ activations                           0         0       0   143,660 
+ io                                    0         0       0         0 
+ ------------------------------ -------- --------- ------- --------- 
+ TOTAL                            11,134   539,748   6,048   143,916 
+ ------------------------------ -------- --------- ------- --------- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f7" target
+  -------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)      % 
+  -------------------------------------------------
+  RT total         17,402   3.1%      6,304   4.2% 
+  -------------------------------------------------
+  TOTAL           556,930           149,964        
+  -------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+-------------------------------------------------------------------------------------------------- 
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network_data_params.h   
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network_data_params.c   
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network_data.h          
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network_data.c          
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network_config.h        
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network.h               
+/tmp/rootDir-6814b013-0f5f-48b2-b827-6f7cf72dcc0b/NUCLEO-F767ZI/.ai/output/network.c               
